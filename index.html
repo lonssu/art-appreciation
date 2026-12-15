@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Appreciation</title>
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Hanggang Pader Lang ang Abot ng Pag-unlad"
+    />
+    <meta
+      property="og:description"
+      content="Hanggang Pader Lang ang Abot ng Pag-unlad, by a group from ITE105."
+    />
+    <meta
+      property="og:image"
+      content="https://lonssu.github.io/art-appreciation/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://lonssu.github.io/art-appreciation/og.png"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              plaster: "#F6F7F9",
+              archival: "#FFFFFF",
+              primaryink: "#141920",
+              graphite: "#3E4856",
+              coolslate: "#687382",
+              cerulean: "#26547C",
+            },
+            fontFamily: {
+              display: ['"Instrument Serif"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #f6f7f9;
+        color: #3e4856;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      .ambient-skylight {
+        position: fixed;
+        inset: -4%;
+        pointer-events: none;
+        z-index: 0;
+        will-change: transform;
+        background:
+          radial-gradient(
+            ellipse 75% 48% at 50% 8%,
+            rgba(255, 255, 255, 0.92) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 60% 42% at 22% 28%,
+            rgba(38, 84, 124, 0.045) 0%,
+            transparent 68%
+          ),
+          radial-gradient(
+            ellipse 55% 40% at 80% 65%,
+            rgba(20, 25, 32, 0.035) 0%,
+            transparent 70%
+          );
+      }
+
+      .gallery-frame {
+        position: relative;
+        background: linear-gradient(
+          145deg,
+          #232933 0%,
+          #1b2028 55%,
+          #14181f 100%
+        );
+        padding: clamp(11px, 1.8vw, 20px);
+        border: 1px solid rgba(20, 25, 32, 0.28);
+        box-shadow:
+          0 2px 6px rgba(20, 25, 32, 0.08),
+          0 18px 36px -12px rgba(20, 25, 32, 0.16),
+          0 34px 64px -20px rgba(20, 25, 32, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      }
+
+      /* Mitered corner join lines */
+      .gallery-frame::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(
+              45deg,
+              transparent 49.4%,
+              rgba(0, 0, 0, 0.42) 49.8%,
+              rgba(255, 255, 255, 0.08) 50.2%,
+              transparent 50.6%
+            )
+            top left / 18px 18px no-repeat,
+          linear-gradient(
+              -45deg,
+              transparent 49.4%,
+              rgba(0, 0, 0, 0.42) 49.8%,
+              rgba(255, 255, 255, 0.08) 50.2%,
+              transparent 50.6%
+            )
+            top right / 18px 18px no-repeat,
+          linear-gradient(
+              -45deg,
+              transparent 49.4%,
+              rgba(0, 0, 0, 0.42) 49.8%,
+              rgba(255, 255, 255, 0.08) 50.2%,
+              transparent 50.6%
+            )
+            bottom left / 18px 18px no-repeat,
+          linear-gradient(
+              45deg,
+              transparent 49.4%,
+              rgba(0, 0, 0, 0.42) 49.8%,
+              rgba(255, 255, 255, 0.08) 50.2%,
+              transparent 50.6%
+            )
+            bottom right / 18px 18px no-repeat;
+      }
+
+      .archival-matte {
+        background-color: #ffffff;
+        padding: clamp(14px, 2.6vw, 30px);
+        box-shadow:
+          inset 0 1px 4px rgba(20, 25, 32, 0.18),
+          inset 0 0 0 1px rgba(20, 25, 32, 0.08);
+      }
+
+      .matte-bevel {
+        padding: 3px;
+        background: linear-gradient(
+          155deg,
+          #d5dae2 0%,
+          #ffffff 52%,
+          #e2e6ed 100%
+        );
+        box-shadow: inset 0 1px 2px rgba(20, 25, 32, 0.16);
+      }
+
+      .artwork-rabbet {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        overflow: hidden;
+        background-color: #eceff3;
+        box-shadow:
+          inset 0 2px 7px rgba(20, 25, 32, 0.16),
+          inset 0 0 0 1px rgba(20, 25, 32, 0.12);
+      }
+
+      .artwork-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.022);
+        will-change: transform;
+      }
+
+      .gallery-flare {
+        position: absolute;
+        inset: -75% auto auto -75%;
+        width: 150%;
+        height: 150%;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        will-change: transform, opacity;
+        transition: opacity 0.2s ease-out;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.34) 0%,
+          rgba(255, 255, 255, 0.14) 30%,
+          rgba(255, 255, 255, 0.03) 56%,
+          transparent 75%
+        );
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        animation: reveal 0.7s cubic-bezier(0.25, 1, 0.5, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          animation: none;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #141920 !important;
+        }
+        .ambient-skylight,
+        .gallery-flare {
+          display: none !important;
+        }
+        .gallery-frame {
+          box-shadow: none !important;
+          border-color: #888888 !important;
+        }
+        .artwork-img {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="selection:bg-cerulean/15 selection:text-primaryink">
+    <div id="skylight" class="ambient-skylight" aria-hidden="true"></div>
+
+    <main
+      class="relative z-10 mx-auto max-w-[880px] px-6 pt-12 pb-20 sm:px-10 sm:pt-16 sm:pb-28"
+    >
+      <header class="reveal mx-auto max-w-[62ch] text-center">
+        <h1
+          class="font-display text-[clamp(2.5rem,5.2vw,3.85rem)] font-normal leading-[1.08] tracking-tight text-primaryink"
+        >
+          Hanggang Pader Lang ang Abot ng Pag-unlad
+        </h1>
+      </header>
+
+      <figure
+        class="reveal mx-auto mt-8 mb-0 w-full sm:mt-10"
+        style="animation-delay: 140ms"
+      >
+        <div id="frame" class="gallery-frame">
+          <div class="archival-matte">
+            <div class="matte-bevel">
+              <div id="rabbet" class="artwork-rabbet">
+                <img
+                  id="art"
+                  class="artwork-img"
+                  src="/image.jpg"
+                  alt="No image available yet!"
+                />
+                <div id="flare" class="gallery-flare" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="reveal mx-auto max-w-[62ch]" style="animation-delay: 260ms">
+        <section aria-labelledby="desc-heading" class="mt-12 sm:mt-16">
+          <h2
+            id="desc-heading"
+            class="font-display text-[clamp(1.85rem,3.2vw,2.35rem)] font-normal leading-[1.15] tracking-tight text-primaryink"
+          >
+            Short Description of the Artwork
+          </h2>
+          <p class="mt-4 text-[1.0625rem] leading-[1.76] text-graphite">
+            This beautiful masterpiece shows the border between the poor and the
+            higher-ups. On the right side, we have the makeshift houses where
+            poor families survive for their everyday lives, similar to a
+            squatter area. On the other side is a modern, urbanized city built
+            for the rich. The two communities sit right next to each other,
+            separated by a barrier, even though the people on each side live
+            completely different lives.
+          </p>
+        </section>
+
+        <section
+          aria-label="Curatorial details"
+          class="mt-10 border-y border-primaryink/[0.11] py-6 sm:mt-12 sm:py-7"
+        >
+          <dl class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">
+            <div>
+              <dt class="text-[0.875rem] text-coolslate">
+                Selected Artistic Approach
+              </dt>
+              <dd
+                class="mt-1 font-display text-[1.55rem] leading-tight text-primaryink sm:text-[1.7rem]"
+              >
+                Impressionism
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[0.875rem] text-coolslate">
+                Primary Source of Art
+              </dt>
+              <dd
+                class="mt-1 font-display text-[1.55rem] leading-tight text-primaryink sm:text-[1.7rem]"
+              >
+                Reality
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[0.875rem] text-coolslate">
+                Meaning/Interpretation
+              </dt>
+              <dd
+                class="mt-1 font-display text-[1.55rem] leading-tight text-cerulean sm:text-[1.7rem]"
+              >
+                Factual
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="msg-heading" class="mt-12 sm:mt-14">
+          <h2
+            id="msg-heading"
+            class="font-display text-[clamp(1.95rem,3.4vw,2.5rem)] font-normal leading-[1.15] tracking-tight text-primaryink"
+          >
+            Central Message/Realization
+          </h2>
+          <div
+            class="mt-5 space-y-6 text-[1.0625rem] leading-[1.76] text-graphite"
+          >
+            <p>
+              The main message of this beautiful masterpiece we've composed is
+              that extreme poverty and extreme wealth often exist in the exact
+              same place (a good example is BGC). Rich neighborhoods and
+              squatter areas are frequently treated as separate worlds, even
+              when they share the same streets and city. Placing the makeshift
+              houses right beside modern buildings forces the viewer to look at
+              both sides at once instead of ignoring the poorer half.
+            </p>
+            <p>
+              The barrier between the two sides also shows how unevenly a city
+              progresses. While the higher-ups live in safe, developed spaces,
+              the families just a few meters away lack basic security and proper
+              housing. Even though the two are neighbors, there is a very wide
+              social gap between them. Urban progress does not always reach
+              everyone, and new developments often go up right next to poor
+              communities that get left behind.
+            </p>
+            <p>
+              Looking at this contrast makes us realize how easy it is to get
+              used to inequality when we see it every day. When tall buildings
+              block out the view of crowded roofs, people stop noticing the
+              struggle happening right next door, or the other side of it. The
+              artwork pushes the viewer to pay attention to that barrier and
+              recognize that the people in makeshift houses are part of the same
+              community. Living on the poorer side of the border does not make
+              their need for a decent home any less real.
+            </p>
+          </div>
+        </section>
+
+        <footer
+          aria-labelledby="members-heading"
+          class="mt-14 border-t border-primaryink/[0.11] pt-9 sm:mt-16 sm:pt-11"
+        >
+          <h2
+            id="members-heading"
+            class="font-display text-[clamp(1.65rem,2.8vw,2.1rem)] font-normal leading-[1.2] tracking-tight text-primaryink"
+          >
+            Names of Group Members
+          </h2>
+          <ul
+            class="mt-4 grid grid-cols-1 gap-x-8 gap-y-2.5 text-[1.0625rem] font-medium text-primaryink sm:grid-cols-2"
+          >
+            <li>Burnett, Alyssa Riley</li>
+            <li>Guamos, Rizelle</li>
+            <li>Mallari, Lee Andrei</li>
+            <li>Mendoza, Lance Rosswell</li>
+            <li>Punzalan, Ella Nicole</li>
+          </ul>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      const frame = document.getElementById("frame");
+      const rabbet = document.getElementById("rabbet");
+      const flare = document.getElementById("flare");
+
+      frame.addEventListener(
+        "pointermove",
+        (e) => {
+          const r = rabbet.getBoundingClientRect();
+          flare.style.transform = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0)`;
+          flare.style.opacity = "1";
+        },
+        { passive: true },
+      );
+
+      frame.addEventListener(
+        "pointerleave",
+        () => {
+          flare.style.opacity = "0";
+        },
+        { passive: true },
+      );
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const skylight = document.getElementById("skylight");
+        const art = document.getElementById("art");
+        let sy = scrollY,
+          cy = sy,
+          px = 0,
+          py = 0,
+          cx = 0,
+          cpy = 0,
+          raf = 0;
+
+        const tick = () => {
+          cy += (sy - cy) * 0.1;
+          cx += (px - cx) * 0.1;
+          cpy += (py - cpy) * 0.1;
+          const r = rabbet.getBoundingClientRect();
+          // 1% GPU parallax depth between skylight wall and recessed artwork
+          skylight.style.transform = `translate3d(${(-cx * innerWidth * 0.01).toFixed(2)}px, ${(-cy * 0.01 - cpy * innerHeight * 0.01).toFixed(2)}px, 0)`;
+          art.style.transform = `scale(1.022) translate3d(${(cx * r.width * 0.01).toFixed(2)}px, ${(cy * 0.01 + cpy * r.height * 0.01).toFixed(2)}px, 0)`;
+          raf =
+            Math.abs(sy - cy) > 0.05 ||
+            Math.abs(px - cx) > 0.0005 ||
+            Math.abs(py - cpy) > 0.0005
+              ? requestAnimationFrame(tick)
+              : 0;
+        };
+        const wake = () => {
+          if (!document.hidden && !raf) raf = requestAnimationFrame(tick);
+        };
+
+        addEventListener(
+          "scroll",
+          () => {
+            sy = scrollY;
+            wake();
+          },
+          { passive: true },
+        );
+        addEventListener(
+          "pointermove",
+          (e) => {
+            px = (e.clientX / Math.max(1, innerWidth)) * 2 - 1;
+            py = (e.clientY / Math.max(1, innerHeight)) * 2 - 1;
+            wake();
+          },
+          { passive: true },
+        );
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          } else wake();
+        });
+      }
+    </script>
+  </body>
+</html>
